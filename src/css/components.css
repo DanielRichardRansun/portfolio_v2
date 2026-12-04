@@ -1234,14 +1234,17 @@
   position: relative;
 }
 
-.marquee-card img {
+.marquee-card img,
+.marquee-card video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.marquee-card:hover img {
+.marquee-card:hover img,
+.marquee-card:hover video {
   transform: scale(1.08);
 }
 
@@ -1740,7 +1743,8 @@
   z-index: 1;
 }
 
-.project-thumb img {
+.project-thumb img,
+.project-thumb video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1749,8 +1753,35 @@
   will-change: transform;
 }
 
-.project-card:hover .project-thumb img {
+.project-card:hover .project-thumb img,
+.project-card:hover .project-thumb video {
   transform: scale(1.06);
+}
+
+/* Top-right video indicator badge (white icon on transparent dark circle) */
+.project-video-badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+
+.project-card.is-video-playing .project-video-badge {
+  background: rgba(0, 0, 0, 0.68);
+  transform: scale(0.94);
 }
 
 /* Floating bottom-left pill badge */
@@ -1866,6 +1897,13 @@
     width: 42px;
     height: 42px;
     transform: translateX(70px) rotate(360deg);
+  }
+
+  .project-video-badge {
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
   }
 
   .project-card:hover .project-action-btn {
@@ -3049,6 +3087,7 @@
 }
 
 .project-feature-media {
+  position: relative;
   flex: 1;
   max-width: 546px;
   aspect-ratio: 1 / 1;
@@ -3065,7 +3104,8 @@
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
 }
 
-.project-feature-media img {
+.project-feature-media img,
+.project-feature-media video {
   width: 100%;
   height: 100%;
   object-fit: cover;

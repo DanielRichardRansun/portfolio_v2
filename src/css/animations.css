@@ -270,9 +270,12 @@ html::view-transition-new(root) {
 
 /* Target content images before JS initializes to avoid premature pop-in */
 .project-thumb img:not(.is-loaded),
+.project-thumb video:not(.is-loaded),
 .marquee-card img:not(.is-loaded),
+.marquee-card video:not(.is-loaded),
 .project-cover-img:not(.is-loaded),
 .project-feature-media img:not(.is-loaded),
+.project-feature-media video:not(.is-loaded),
 .cert-image-inner img:not(.is-loaded),
 .cert-modal-image-wrap img:not(.is-loaded),
 .skill-card-visual img:not(.is-loaded) {
@@ -285,9 +288,12 @@ html::view-transition-new(root) {
 
 .skeleton-img.is-loaded,
 .project-thumb img.is-loaded,
+.project-thumb video.is-loaded,
 .marquee-card img.is-loaded,
+.marquee-card video.is-loaded,
 .project-cover-img.is-loaded,
 .project-feature-media img.is-loaded,
+.project-feature-media video.is-loaded,
 .cert-image-inner img.is-loaded,
 .cert-modal-image-wrap img.is-loaded,
 .skill-card-visual img.is-loaded {

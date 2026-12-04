@@ -36,6 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 11. Initialize Skeleton Shimmer & Progressive Blur-Up Image Loading
   initSkeletonObserver();
+
+  // 12. Initialize Video Autoplay & Hover Preview Cards
+  initVideoMediaControls();
 });
 
 function getThemeIconSvg() {
@@ -398,7 +401,10 @@ function renderPageContent() {
     const showcaseCardsHtml = siteConfig.showcase.map(item => `
       <a href="project.html?id=${item.projectId || 'icia-app'}" class="marquee-card">
         <div class="marquee-card-img-wrap">
-          <img src="${item.image}" alt="${item.title}" loading="lazy" />
+          ${item.video
+            ? `<video class="marquee-card-video" src="${item.video}" poster="${item.image}" autoplay loop muted playsinline preload="auto"></video>`
+            : `<img src="${item.image}" alt="${item.title}" loading="lazy" />`
+          }
         </div>
         <div class="marquee-card-badge">
           <span>${item.title}</span>
@@ -523,29 +529,13 @@ function renderPageContent() {
     `).join('');
   }
 
-  // Render Featured Projects (Gambar statis tanpa animasi)
+  // Render Featured Projects (Gambar statis / video hover preview)
   const projectsEl = document.getElementById('projects-grid');
   if (projectsEl) {
     const isAll = window.location.pathname.includes('all-projects');
     const displayProjects = isAll ? siteConfig.projects : siteConfig.projects.filter(p => p.featured).slice(0, 4);
-    
-    projectsEl.innerHTML = displayProjects.map(p => `
-      <a href="project.html?id=${p.id}" class="project-card" aria-label="${p.title} - ${p.year || '2024'}">
-        <div class="project-thumb">
-          <img src="${p.image}" alt="${p.title}" loading="lazy" />
-        </div>
-        <div class="project-badge">
-          <span class="project-badge-title">${p.title}</span>
-          <span class="project-badge-slash">/</span>
-          <span class="project-badge-year">${p.year || '2024'}</span>
-        </div>
-        <div class="project-action-btn" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </div>
-      </a>
-    `).join('');
+
+    projectsEl.innerHTML = displayProjects.map(p => renderProjectCard(p, false)).join('');
   }
 
   // Render Career Container & Timeline
@@ -782,7 +772,10 @@ function renderProjectDetailPage(container) {
       <!-- 4. Feature 1: Key Features (Left Image, Right Content) -->
       <section class="project-feature-section feature-challenge anim-scroll-reveal">
         <div class="project-feature-media">
-          <img src="${project.featureImage1 || project.image}" alt="${project.title} Key Features" loading="lazy" />
+          ${project.featureVideo1
+            ? `<video class="project-feature-video autoplay-video" src="${project.featureVideo1}" poster="${project.featureImage1 || project.image}" autoplay loop muted playsinline preload="auto"></video>`
+            : `<img src="${project.featureImage1 || project.image}" alt="${project.title} Key Features" loading="lazy" />`
+          }
         </div>
         <div class="project-feature-content">
           <h2 class="project-feature-title">Key Features</h2>
@@ -828,30 +821,17 @@ function renderProjectDetailPage(container) {
           <h2 class="section-subtitle reveal-blur" data-blur-delay="0.1">Explore more related projects</h2>
         </div>
         <div class="explore-more-grid">
-          ${relatedProjects.map(p => `
-            <a href="project.html?id=${p.id}" class="project-card" aria-label="${p.title} - ${p.year || '2024'}">
-              <div class="project-thumb">
-                <img src="${p.image}" alt="${p.title}" loading="lazy" />
-              </div>
-              <div class="project-badge">
-                <span class="project-badge-title">${p.title}</span>
-                <span class="project-badge-slash">/</span>
-                <span class="project-badge-year">${p.year || '2024'}</span>
-              </div>
-              <div class="project-action-btn" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </div>
-            </a>
-          `).join('')}
+          ${relatedProjects.map(p => renderProjectCard(p, true)).join('')}
         </div>
       </section>
     </article>
   `;
 
-  // Re-trigger button flip effect & scroll animations on dynamically loaded content
+  // Re-trigger button flip effect, scroll animations, video controls & skeleton loaders
   initButtonFlipEffects();
   initScrollAnimations();
   initImageSkeletonLoading(container);
+  initVideoMediaControls(container);
 }
 
 function renderFooter() {
@@ -924,6 +904,119 @@ function initHeroMarquee() {
 
   window.addEventListener('beforeunload', () => {
     if (animationFrameId) cancelAnimationFrame(animationFrameId);
+  });
+}
+
+/**
+ * Shared project card HTML renderer supporting image or hover-preview video thumbnails.
+ */
+function renderProjectCard(p, isExploreMore = false) {
+  const mediaHtml = p.video
+    ? `<video class="project-thumb-video" src="${p.video}#t=4" poster="${p.image}" muted loop playsinline preload="auto" data-preview-time="4"></video>`
+    : `<img src="${p.image}" alt="${p.title}" loading="lazy" />`;
+
+  const videoBadgeHtml = p.video
+    ? `<div class="project-video-badge" aria-hidden="true">
+         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+           <rect x="2" y="6" width="13" height="12" rx="2.5"></rect>
+           <path d="M16.5 10.2 21.1 7.4a.8.8 0 0 1 1.2.68v7.84a.8.8 0 0 1-1.2.68l-4.6-2.8V10.2z"></path>
+         </svg>
+       </div>`
+    : '';
+
+  const arrowIconHtml = isExploreMore
+    ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>`
+    : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+
+  return `
+    <a href="project.html?id=${p.id}" class="project-card" aria-label="${p.title} - ${p.year || '2024'}">
+      <div class="project-thumb">
+        ${mediaHtml}
+      </div>
+      ${videoBadgeHtml}
+      <div class="project-badge">
+        <span class="project-badge-title">${p.title}</span>
+        <span class="project-badge-slash">/</span>
+        <span class="project-badge-year">${p.year || '2024'}</span>
+      </div>
+      <div class="project-action-btn" aria-hidden="true">
+        ${arrowIconHtml}
+      </div>
+    </a>
+  `;
+}
+
+/**
+ * Initialize muted autoplay on marquee carousel videos and hover-to-play preview on project cards.
+ */
+function initVideoMediaControls(root = document) {
+  if (!root) return;
+
+  // Ensure autoplay videos (hero marquee & project detail features) reliably autoplay
+  root.querySelectorAll('video.marquee-card-video, video.autoplay-video').forEach(video => {
+    if (video.dataset.videoInit === 'true') return;
+    video.dataset.videoInit = 'true';
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  });
+
+  // Project grid cards: pause at preview second (4s) when idle, play on hover
+  root.querySelectorAll('.project-card').forEach(card => {
+    const video = card.querySelector('video.project-thumb-video');
+    if (!video || video.dataset.videoInit === 'true') return;
+    video.dataset.videoInit = 'true';
+
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    const previewTime = parseFloat(video.dataset.previewTime || '4');
+    let isHovered = false;
+
+    const resetToPreviewFrame = () => {
+      video.pause();
+      card.classList.remove('is-video-playing');
+      if (video.readyState >= 1 && Number.isFinite(previewTime)) {
+        const target = video.duration ? Math.min(previewTime, Math.max(0, video.duration - 0.1)) : previewTime;
+        if (Math.abs(video.currentTime - target) > 0.15) {
+          video.currentTime = target;
+        }
+      }
+    };
+
+    if (video.readyState >= 1) {
+      resetToPreviewFrame();
+    } else {
+      video.addEventListener('loadedmetadata', () => {
+        if (isHovered) {
+          video.currentTime = 0;
+        } else {
+          resetToPreviewFrame();
+        }
+      }, { once: true });
+    }
+
+    card.addEventListener('mouseenter', () => {
+      isHovered = true;
+      card.classList.add('is-video-playing');
+      if (video.readyState >= 1) {
+        video.currentTime = 0;
+      }
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    });
+
+    card.addEventListener('mouseleave', () => {
+      isHovered = false;
+      resetToPreviewFrame();
+    });
   });
 }
 

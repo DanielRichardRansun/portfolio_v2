@@ -45,8 +45,8 @@ export const siteConfig = {
   showcase: [
     { image: "./src/assets/images/porto/ICIA_App/ICIA_App3.webp", title: "ICIA App", projectId: "icia-app" },
     { image: "./src/assets/images/porto/MyPortfolio/MyPortfolio.png", title: "My Portfolio", projectId: "my-portfolio" },
-    { image: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging_Thumbnail.webp", title: "Judging System", projectId: "judging-website" },
-    { image: "./src/assets/images/porto/AppleRebrand/AppleRebrand.png", title: "Apple GSAP Web", projectId: "apple-gsap" },
+    { image: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging_3.webp", title: "Judging System", projectId: "judging-website" },
+    { image: "./src/assets/images/porto/AppleRebrand/AppleRebrand.png", video: "./src/assets/images/porto/AppleRebrand/AppleRebrand%202.mp4", title: "Apple GSAP Web", projectId: "apple-gsap" },
     { image: "./src/assets/images/porto/HoopTourney/HoopTourney.png", title: "HoopTourney", projectId: "hooptourney" },
     { image: "./src/assets/images/porto/GYISJudging/GyisJudging.png", title: "GYIS Admin", projectId: "gyis-admin" },
     { image: "./src/assets/images/porto/Mocraft/Mocraft.png", title: "Mocraft 3D", projectId: "mocraft" },
@@ -243,10 +243,10 @@ export const siteConfig = {
       industry: "EdTech & Competition",
       subtitle: "A web-based scoring and certification management system for international innovation competitions.",
       description: "A specialized judging application designed to automate scoring calculations, award classifications, and digital certificate generation for international juries.",
-      image: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging_Thumbnail.webp",
+      image: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging_3.webp",
       coverImage: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging.png",
-      featureImage1: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging_Thumbnail.webp",
-      featureImage2: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging.png",
+      featureImage1: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging_2.webp",
+      featureImage2: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging_3.webp",
       keyFeaturesParas: [
         "Provides an intuitive mobile-friendly portal allowing judges to evaluate projects on-site in real time, with immediate average score computation and award rubric classification.",
         "Includes an administrative hub featuring automated PDF certificate generation with dynamic recipient fields, cutting hundreds of manual design hours."
@@ -283,7 +283,9 @@ export const siteConfig = {
       subtitle: "An Apple-inspired interactive showcase exploring advanced scroll-driven animations and 3D rendering.",
       description: "A high-fidelity landing page exploring cutting-edge web motion design, featuring GSAP timeline orchestration, Three.js 3D models, and scroll-linked product reveals.",
       image: "./src/assets/images/porto/AppleRebrand/AppleRebrand.png",
+      video: "./src/assets/images/porto/AppleRebrand/AppleRebrand%202.mp4",
       featureImage1: "./src/assets/images/porto/AppleRebrand/AppleRebrand.png",
+      featureVideo1: "./src/assets/images/porto/AppleRebrand/AppleRebrand%202.mp4",
       featureImage2: "./src/assets/images/porto/AppleRebrand/AppleRebrand.png",
       keyFeaturesParas: [
         "Employs GSAP ScrollTrigger paired with customized cubic-bezier easing to deliver seamless cinematic product transitions as the user scrolls down the viewport.",
