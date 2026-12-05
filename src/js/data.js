@@ -47,6 +47,7 @@ export const siteConfig = {
     { image: "./src/assets/images/porto/MyPortfolio/MyPortfolio.png", title: "My Portfolio", projectId: "my-portfolio" },
     { image: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging_3.webp", title: "Judging System", projectId: "judging-website" },
     { image: "./src/assets/images/porto/AppleRebrand/AppleRebrand.png", video: "./src/assets/images/porto/AppleRebrand/AppleRebrand%202.mp4", title: "Apple GSAP Web", projectId: "apple-gsap" },
+    { image: "./src/assets/images/porto/Akusila/Akusila%203.webp", title: "Akusila", projectId: "akusila" },
     { image: "./src/assets/images/porto/HoopTourney/HoopTourney.png", title: "HoopTourney", projectId: "hooptourney" },
     { image: "./src/assets/images/porto/GYISJudging/GyisJudging.png", title: "GYIS Admin", projectId: "gyis-admin" },
     { image: "./src/assets/images/porto/Mocraft/Mocraft.png", title: "Mocraft 3D", projectId: "mocraft" },
@@ -320,9 +321,10 @@ export const siteConfig = {
       industry: "Sustainable Fashion",
       subtitle: "An artisanal e-commerce storefront for handcrafted eco-friendly jute bag collections.",
       description: "An online boutique built to empower local craftspeople by taking traditional sustainable products to modern domestic and international buyers.",
-      image: "./src/assets/images/porto/Akusila/Akusila.png",
-      featureImage1: "./src/assets/images/porto/Akusila/Akusila.png",
-      featureImage2: "./src/assets/images/porto/Akusila/Akusila.png",
+      image: "./src/assets/images/porto/Akusila/Akusila%203.webp",
+      coverImage: "./src/assets/images/porto/Akusila/Akusila.png",
+      featureImage1: "./src/assets/images/porto/Akusila/akusila%204.webp",
+      featureImage2: "./src/assets/images/porto/Akusila/Akusila%203.webp",
       keyFeaturesParas: [
         "Configured with a clean WooCommerce product catalog, automated payment gateways, cart management, and responsive mobile checkout flows.",
         "Includes targeted category taxonomies, high-resolution product carousels, and localized shipping rate calculators."
@@ -346,43 +348,6 @@ export const siteConfig = {
       tech: ["WordPress", "WooCommerce", "Elementor", "Hostinger"],
       featured: true,
       liveUrl: "https://akusila.com/"
-    },
-    {
-      id: "gyis-admin",
-      title: "GYIS Admin System",
-      year: "2024",
-      category: "Management System",
-      industry: "Event Administration",
-      subtitle: "An integrated administration and evaluation platform for the Global Youth Innovation Summit Singapore.",
-      description: "An end-to-end event backend built to manage hundreds of international delegacies, scoring rubrics, award allocations, and certification records.",
-      image: "./src/assets/images/porto/GYISJudging/GyisJudging.png",
-      featureImage1: "./src/assets/images/porto/GYISJudging/GyisJudging.png",
-      featureImage2: "./src/assets/images/porto/GYISJudging/GyisJudging.png",
-      keyFeaturesParas: [
-        "Features a structured delegacy database with rapid search, categorized scoring criteria, and automated multi-judge average computation.",
-        "Automates award tier classification based on configurable score thresholds, synchronizing participant records with output certificate archives."
-      ],
-      features: [
-        "Participant data management",
-        "Judging score system",
-        "Automated average score calculation",
-        "Award classification automation",
-        "Certification data integration",
-        "Admin control dashboard"
-      ],
-      outcomeParas: [
-        "Significantly accelerated scoring review times during event closing ceremonies, enabling instant award determination.",
-        "Reduced administrative overhead by more than 80%, replacing scattered forms with a single verified database."
-      ],
-      outcomes: [
-        "Facilitated seamless judging workflows for GYIS Singapore",
-        "Reduced manual administrative overhead significantly",
-        "Automated award decisions based on scoring metrics",
-        "Integrated all participant records into a structured system"
-      ],
-      tech: ["Laravel", "Tailwind", "PHP", "Hostinger", "GitHub"],
-      featured: false,
-      liveUrl: "https://gyis-judgingform.krya.global/"
     },
     {
       id: "siw",
@@ -634,6 +599,43 @@ export const siteConfig = {
       tech: ["WordPress", "Elementor", "WooCommerce", "cPanel"],
       featured: false,
       liveUrl: "https://billstoneofficial.com/private-vault/"
+    },
+    {
+      id: "gyis-admin",
+      title: "GYIS Admin System",
+      year: "2024",
+      category: "Management System",
+      industry: "Event Administration",
+      subtitle: "An integrated administration and evaluation platform for the Global Youth Innovation Summit Singapore.",
+      description: "An end-to-end event backend built to manage hundreds of international delegacies, scoring rubrics, award allocations, and certification records.",
+      image: "./src/assets/images/porto/GYISJudging/GyisJudging.png",
+      featureImage1: "./src/assets/images/porto/GYISJudging/GyisJudging.png",
+      featureImage2: "./src/assets/images/porto/GYISJudging/GyisJudging.png",
+      keyFeaturesParas: [
+        "Features a structured delegacy database with rapid search, categorized scoring criteria, and automated multi-judge average computation.",
+        "Automates award tier classification based on configurable score thresholds, synchronizing participant records with output certificate archives."
+      ],
+      features: [
+        "Participant data management",
+        "Judging score system",
+        "Automated average score calculation",
+        "Award classification automation",
+        "Certification data integration",
+        "Admin control dashboard"
+      ],
+      outcomeParas: [
+        "Significantly accelerated scoring review times during event closing ceremonies, enabling instant award determination.",
+        "Reduced administrative overhead by more than 80%, replacing scattered forms with a single verified database."
+      ],
+      outcomes: [
+        "Facilitated seamless judging workflows for GYIS Singapore",
+        "Reduced manual administrative overhead significantly",
+        "Automated award decisions based on scoring metrics",
+        "Integrated all participant records into a structured system"
+      ],
+      tech: ["Laravel", "Tailwind", "PHP", "Hostinger", "GitHub"],
+      featured: false,
+      liveUrl: "https://gyis-judgingform.krya.global/"
     }
   ],
 
