@@ -48,6 +48,7 @@ export const siteConfig = {
     { image: "./src/assets/images/porto/ICIA_Judging/ICIA_Judging_3.webp", title: "Judging System", projectId: "judging-website" },
     { image: "./src/assets/images/porto/AppleRebrand/AppleRebrand.png", video: "./src/assets/images/porto/AppleRebrand/AppleRebrand%202.mp4", title: "Apple GSAP Web", projectId: "apple-gsap" },
     { image: "./src/assets/images/porto/Akusila/Akusila%203.webp", title: "Akusila", projectId: "akusila" },
+    { image: "./src/assets/images/porto/SIW/Siw.png", video: "./src/assets/images/porto/SIW/SIW%203.mp4", title: "SIW Event", projectId: "siw" },
     { image: "./src/assets/images/porto/HoopTourney/HoopTourney.png", title: "HoopTourney", projectId: "hooptourney" },
     { image: "./src/assets/images/porto/GYISJudging/GyisJudging.png", title: "GYIS Admin", projectId: "gyis-admin" },
     { image: "./src/assets/images/porto/Mocraft/Mocraft.png", title: "Mocraft 3D", projectId: "mocraft" },
@@ -358,7 +359,10 @@ export const siteConfig = {
       subtitle: "A dynamic international promotional landing page for SIW Phnom Penh, Cambodia.",
       description: "A clean, conversion-focused event landing page created to attract international student innovators, mentors, and angel investors.",
       image: "./src/assets/images/porto/SIW/Siw.png",
+      video: "./src/assets/images/porto/SIW/SIW%203.mp4",
+      previewTime: 1.7,
       featureImage1: "./src/assets/images/porto/SIW/Siw.png",
+      featureVideo1: "./src/assets/images/porto/SIW/SIW%203.mp4",
       featureImage2: "./src/assets/images/porto/SIW/Siw.png",
       keyFeaturesParas: [
         "Features clear schedule outlines, speaker highlights, prize categories, and interactive registration prompts engineered with lightweight vanilla technologies.",

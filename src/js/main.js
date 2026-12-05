@@ -773,7 +773,7 @@ function renderProjectDetailPage(container) {
       <section class="project-feature-section feature-challenge anim-scroll-reveal">
         <div class="project-feature-media">
           ${project.featureVideo1
-            ? `<video class="project-feature-video autoplay-video" src="${project.featureVideo1}" poster="${project.featureImage1 || project.image}" autoplay loop muted playsinline preload="auto"></video>`
+            ? `<video class="project-feature-video autoplay-video" src="${project.featureVideo1}" poster="${project.featureImage1 || project.image}" autoplay loop muted playsinline preload="auto"></video>${renderVideoBadgeHtml()}`
             : `<img src="${project.featureImage1 || project.image}" alt="${project.title} Key Features" loading="lazy" />`
           }
         </div>
@@ -908,21 +908,27 @@ function initHeroMarquee() {
 }
 
 /**
+ * Shared white video camera badge overlay on transparent dark circular background.
+ */
+function renderVideoBadgeHtml() {
+  return `<div class="project-video-badge" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="2" y="6" width="13" height="12" rx="2.5"></rect>
+      <path d="M16.5 10.2 21.1 7.4a.8.8 0 0 1 1.2.68v7.84a.8.8 0 0 1-1.2.68l-4.6-2.8V10.2z"></path>
+    </svg>
+  </div>`;
+}
+
+/**
  * Shared project card HTML renderer supporting image or hover-preview video thumbnails.
  */
 function renderProjectCard(p, isExploreMore = false) {
+  const previewTime = Number.isFinite(p.previewTime) ? p.previewTime : 4;
   const mediaHtml = p.video
-    ? `<video class="project-thumb-video" src="${p.video}#t=4" poster="${p.image}" muted loop playsinline preload="auto" data-preview-time="4"></video>`
+    ? `<video class="project-thumb-video" src="${p.video}#t=${previewTime}" poster="${p.image}" muted loop playsinline preload="auto" data-preview-time="${previewTime}"></video>`
     : `<img src="${p.image}" alt="${p.title}" loading="lazy" />`;
 
-  const videoBadgeHtml = p.video
-    ? `<div class="project-video-badge" aria-hidden="true">
-         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-           <rect x="2" y="6" width="13" height="12" rx="2.5"></rect>
-           <path d="M16.5 10.2 21.1 7.4a.8.8 0 0 1 1.2.68v7.84a.8.8 0 0 1-1.2.68l-4.6-2.8V10.2z"></path>
-         </svg>
-       </div>`
-    : '';
+  const videoBadgeHtml = p.video ? renderVideoBadgeHtml() : '';
 
   const arrowIconHtml = isExploreMore
     ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>`
